@@ -3,6 +3,9 @@ package br.com.arthur.spring_project.database.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table (name = "treino")
 @NoArgsConstructor
@@ -20,4 +23,16 @@ public class TreinoEntity {
     @Column(nullable = false)
     private String nome;
 
+    @ManyToOne
+    @JoinColumn(name = "aluno_id")
+    private AlunosEntity aluno;
+
+    @ManyToMany
+    @JoinTable(
+            name = "treinos_exercicios",
+            joinColumns = @JoinColumn(name = "treino_id"),
+            inverseJoinColumns = @JoinColumn(name = "exercicio_id")
+    )
+
+    private Set<ExerciciosEntity> exercicios = new HashSet<>();
 }
